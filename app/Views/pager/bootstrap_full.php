@@ -11,10 +11,8 @@ $pager->setSurroundCount(2);
     <ul class="pagination pagination-sm justify-content-center m-0">
         <?php if ($pager->hasPrevious()) : ?>
             <li class="page-item">
-                <a class="page-link rounded-circle"
-                    href="<?= $pager->getPrevious() ?>"
-                    aria-label="<?= lang('Pager.previous') ?>"
-                    style="width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                <a class="page-link" href="<?= $pager->getPrevious() ?>"
+                    aria-label="<?= lang('Pager.previous') ?>">
                     <span aria-hidden="true">&lt;</span>
                 </a>
             </li>
@@ -22,9 +20,7 @@ $pager->setSurroundCount(2);
 
         <?php foreach ($pager->links() as $link) : ?>
             <li class="page-item <?= $link['active'] ? 'active' : '' ?>">
-                <a class="page-link rounded-circle"
-                    href="<?= $link['uri'] ?>"
-                    style="width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                <a class="page-link" href="<?= $link['uri'] ?>">
                     <?= $link['title'] ?>
                 </a>
             </li>
@@ -32,10 +28,8 @@ $pager->setSurroundCount(2);
 
         <?php if ($pager->hasNext()) : ?>
             <li class="page-item">
-                <a class="page-link rounded-circle"
-                    href="<?= $pager->getNext() ?>"
-                    aria-label="<?= lang('Pager.next') ?>"
-                    style="width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                <a class="page-link" href="<?= $pager->getNext() ?>"
+                    aria-label="<?= lang('Pager.next') ?>">
                     <span aria-hidden="true">&gt;</span>
                 </a>
             </li>

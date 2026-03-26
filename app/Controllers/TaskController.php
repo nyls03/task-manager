@@ -1,6 +1,8 @@
 <?php
 
+
 namespace App\Controllers;
+
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -20,25 +22,28 @@ class TaskController extends BaseController
 
     public function index()
     {
-    $model = new \App\Models\TaskModel();
-    $search = $this->request->getGet('search');
+        $search = trim((string) $this->request->getGet('search'));
 
-    $model->where('user_id', session()->get('user_id'));
+        $query = $this->taskModel
+            ->where('user_id', session()->get('user_id'))
+            ->orderBy('created_at', 'DESC');
 
-    if ($search) {
-        $model->groupStart()
+        if ($search !== '') {
+            $query->groupStart()
                 ->like('title', $search)
                 ->orLike('status', $search)
-              ->groupEnd();
+                ->groupEnd();
+        }
+
+        $data = [
+            'tasks'  => $query->paginate(7),
+            'pager' => $this->taskModel->pager,
+            'title' => $search !== '' ? 'Search Results' : 'All Tasks',
+            'search' => $search,
+        ];
+        return view('tasks/index', $data);
     }
 
-    $data = [
-        'tasks' => $model->findAll(),
-        'title' => 'All Tasks'
-    ];
-
-    return view('tasks/index', $data);
-    }
 
     public function show($id)
     {
@@ -121,5 +126,6 @@ class TaskController extends BaseController
         return redirect()->to('/tasks')->with('message', 'Task deleted successfully.');
     }
 }
+
 
 

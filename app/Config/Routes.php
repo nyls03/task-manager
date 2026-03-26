@@ -10,7 +10,12 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 
-// Auth routes (public)
+/*
+|--------------------------------------------------------------------------
+| Auth Panel (Public)
+|--------------------------------------------------------------------------
+| Login and Register pages.
+*/
 $routes->get('register', 'AuthController::register');
 $routes->post('register', 'AuthController::attemptRegister');
 $routes->get('login', 'AuthController::login');
@@ -18,16 +23,30 @@ $routes->post('login', 'AuthController::attemptLogin');
 $routes->get('logout', 'AuthController::logout');
 
 
-
-
-    $routes->group('tasks', ['filter' => 'auth'],  function ($routes) {
-    $routes->get('/',          'TaskController::index');
+/*
+|--------------------------------------------------------------------------
+| Tasks Panel (Protected)
+|--------------------------------------------------------------------------
+| Index, View, Create, Edit task pages.
+*/
+$routes->group('tasks', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/',            'TaskController::index');
     $routes->get('show/(:num)', 'TaskController::show/$1');
-    $routes->get('create',     'TaskController::create');
-    $routes->post('store',     'TaskController::store');
+    $routes->get('create',       'TaskController::create');
+    $routes->post('store',       'TaskController::store');
     $routes->get('edit/(:num)', 'TaskController::edit/$1');
     $routes->post('update/(:num)', 'TaskController::update/$1');
     $routes->post('delete/(:num)', 'TaskController::delete/$1'); // POST!
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| API Panel
+|--------------------------------------------------------------------------
+*/
+$routes->group('api', function ($routes) {
+    $routes->resource('tasks', ['controller' => 'Api\\TaskApiController']);
 });
 
 

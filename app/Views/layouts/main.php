@@ -8,6 +8,7 @@
     <title><?= esc($title ?? 'Task Manager') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
         rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 </head>
 
 
@@ -17,14 +18,15 @@
             <a class="navbar-brand" href="/">Task Manager</a>
             <div class="navbar-nav">
                 <?php if (session()->get('logged_in')): ?>
-                    <a class="nav-link" href="/tasks">Tasks</a>
-                    <a class="nav-link" href="/tasks/create">New Task</a>
-                    <a class="nav-link" href="/logout">
-                        Logout (<?= esc(session()->get('user_name')) ?>)
-                    </a>
+                    <span class="navbar-text text-white-50 small me-3 d-none d-md-inline">
+                        Logged in as: <strong class="text-white"><?= esc(session()->get('user_name')) ?></strong>
+                    </span>
+                    <a href="/logout" class="btn btn-outline-light btn-sm rounded-pill px-3">Logout</a>
                 <?php else: ?>
-                    <a class="nav-link" href="/login">Login</a>
-                    <a class="nav-link" href="/register">Register</a>
+                    <div class="navbar-nav">
+                        <a class="nav-link" href="/login">Login</a>
+                        <a class="nav-link" href="/register">Register</a>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
@@ -44,9 +46,22 @@
                 </ul>
             </div>
         <?php endif; ?>
-        <?= $this->renderSection('content') ?>
+        <?php $panelTitle = $title ?? 'Task Manager'; ?>
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <?= $this->renderSection('content') ?>
+            </div>
+        </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        })();
+    </script>
 </body>
 
 
